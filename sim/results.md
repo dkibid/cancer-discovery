@@ -77,7 +77,7 @@ Vary one axis at a time, others fixed to baseline, except the two additional reg
 | baseline / `k_extra` | 0–0.25 | increment | fail | 0.013377566 (pass above) |
 | baseline / `k_extra` | 0–0.25 | dominance | pass | 0.240244424 (fail above) |
 | baseline / `k_extra` | 0–0.25 | strict | fail | 0.049893603 (pass above); 0.240244424 (fail above) |
-| baseline / `k_extra` | 0–0.25 | unchanged | increment pass, rebound pass, harm pass | none detected |
+| baseline / `k_extra` | 0–0.25 | unchanged | rebound pass, harm pass | none detected |
 | baseline / `ec_c` | 0.05–5 | burden | pass | 2.386568025 (fail above) |
 | baseline / `ec_c` | 0.05–5 | strict | pass | 2.386568025 (fail above) |
 | baseline / `ec_c` | 0.05–5 | unchanged | increment pass, rebound pass, dominance pass, harm pass | none detected |
@@ -88,7 +88,7 @@ Vary one axis at a time, others fixed to baseline, except the two additional reg
 | baseline / `time` | 1–180 | strict | fail | 23.271827225 (pass above); 89.261839323 (fail above) |
 | baseline / `time` | 1–180 | unchanged | harm pass | none detected |
 | worst / `ct` | 0–4 | increment | fail | 0.260242783 (pass above) |
-| worst / `ct` | 0–4 | rebound | fail | 1.798028642 (fail above) |
+| worst / `ct` | 0–4 | rebound | pass | 1.798028642 (fail above) |
 | worst / `ct` | 0–4 | harm | pass | 0.474336283 (fail above) |
 | worst / `ct` | 0–4 | strict | fail | none |
 | worst / `ct` | 0–4 | unchanged | burden fail, dominance fail | none detected |
