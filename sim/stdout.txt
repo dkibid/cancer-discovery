@@ -1,0 +1,38 @@
+E1 only | deterministic | all model inputs ASSUMPTION | internal checks passed
+regime time untreated mono dual dual/mono R Rshare nadir@time bounce harm/cap verdict
+optimistic 60 121.101447 0.604043 0.050679 0.083899 0.000959 0.018922 0.050679 (60.0000) 1.000000 0.362500/0.5100 pass
+optimistic 120 14684.311016 0.366081 0.002726 0.007448 0.000247 0.090592 0.002726 (120.0000) 1.000000 0.362500/0.5100 pass
+optimistic 180 1780990.243796 0.223123 0.000185 0.000829 0.000061 0.331569 0.000185 (180.0000) 1.000000 0.362500/0.5100 pass
+baseline 60 119.046199 1.140206 0.192377 0.168721 0.040404 0.210024 0.192377 (60.0000) 1.000000 0.362500/0.4000 pass
+baseline 120 14131.768489 1.580660 0.115389 0.073001 0.092060 0.797822 0.112376 (108.2223) 1.026816 0.362500/0.4000 dominance
+baseline 180 1676649.951465 3.313333 0.207366 0.062585 0.203784 0.982730 0.112376 (108.2223) 1.845286 0.362500/0.4000 rebound, dominance
+worst 60 98.556186 5.480081 3.035518 0.553918 2.131881 0.702312 1.000000 (0.0000) 1.000000 0.362500/0.2800 burden, dominance, harm
+worst 120 8667.190247 57.436290 30.493459 0.530909 29.642875 0.972106 1.000000 (0.0000) 1.000000 0.362500/0.2800 burden, dominance, harm
+worst 180 741828.376327 792.961684 393.399256 0.496114 392.598611 0.997965 1.000000 (0.0000) 1.000000 0.362500/0.2800 burden, dominance, harm
+optimistic ct strict: initially fail; 0.040213702 (pass above)
+baseline ct strict: initially fail; 0.293308212 (pass above); 1.415384615 (fail above)
+baseline mu burden: initially pass; 0.010132317 (fail above)
+baseline mu rebound: initially pass; 0.020860808 (fail above)
+baseline mu dominance: initially pass; 0.002532362 (fail above)
+baseline mu strict: initially pass; 0.002532362 (fail above)
+baseline delivery burden: initially fail; 0.525085147 (pass above)
+baseline delivery increment: initially fail; 0.134434076 (pass above)
+baseline delivery strict: initially fail; 0.525085147 (pass above)
+baseline limit strict: initially fail; 0.362500000 (pass above)
+baseline f strict: initially pass; 0.057599486 (fail above)
+baseline rho strict: initially fail; 0.127213485 (pass above)
+baseline k_extra strict: initially fail; 0.049893603 (pass above); 0.240244424 (fail above)
+baseline ec_c strict: initially pass; 2.386568025 (fail above)
+baseline time burden: initially fail; 23.271827225 (pass above)
+baseline time increment: initially fail; 7.020184014 (pass above)
+baseline time rebound: initially pass; 141.871369404 (fail above)
+baseline time dominance: initially pass; 89.261839323 (fail above)
+baseline time strict: initially fail; 23.271827225 (pass above); 89.261839323 (fail above)
+worst ct strict: initially fail; none
+gain=0: strict pass 0/243, ignoring dominance 0/243
+gain=0.055: strict pass 66/243, ignoring dominance 72/243
+gain=0.11: strict pass 56/243, ignoring dominance 88/243
+optimistic long-run escape growth lower bound -0.041100000; at harm boundary a=-0.072730997, b=-0.036566578; critical rho=0.340534778; both modes can decay under cap: yes
+baseline long-run escape growth lower bound 0.001979167; at harm boundary a=-0.036750849, b=0.011277203; critical rho=0.446924112; both modes can decay under cap: no
+worst long-run escape growth lower bound 0.039304545; at harm boundary a=0.005978000, b=0.043837360; critical rho=0.764458560; both modes can decay under cap: no
+Wrote sim/results.md | numerical brackets and analytic harm checks passed
