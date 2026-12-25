@@ -1,212 +1,240 @@
-# Cancer Discovery Program — Candidate Hypothesis Report
+# Spatial immune access and dual checkpoint blockade
 
-**Status: RESEARCH PROPOSAL / CANDIDATE HYPOTHESIS** · **Broad cure claim: NULL RESULT**
-
-**Research snapshot:** 2026-12-23 · Private draft for specialist review · Public release on hold pending correction check (§3)
+**Research Proposal / Candidate Hypothesis · v2 · 2026-12-23 · local draft · public release on hold**
 
 **Not medical advice. No cure is claimed. Human review required.**
 
 ## 1. Executive summary
 
-**The research question is who gains enough from adding CTLA-4 blockade to PD-1 blockade to justify its added harm.** Start with immunotherapy-naïve, centrally confirmed microsatellite instability-high or mismatch repair-deficient (MSI-H/dMMR) metastatic colorectal cancer. Compare upfront nivolumab plus ipilimumab with nivolumab alone, across treatment lines. The drugs and comparison are not new. The proposed discovery is a testable boundary on *durable incremental benefit*, not a new indication or clinical selection rule.
+**Does baseline spatial immune access modify the incremental 24-month progression-free survival benefit of dual versus single checkpoint blockade?**
 
-- **Human anchor A1:** CheckMate 8HW reported better progression-free survival (PFS) and overall survival (OS) across lines, but more grade 3–4 treatment-related adverse events. The first-line-only OS comparison with nivolumab did not meet its prespecified significance threshold. These are not independent replications.
-- **Lead hypothesis H1:** If tumor immune access is limited or a relatively insensitive population survives, stronger immune pressure can lower total burden at first without controlling the residual population. The baseline model passes at time 60, becomes resistance-dominated at 89.26, and rebounds 20% above its minimum at 141.87. **E1 only.** No time unit represents a clinical day or month.
-- **Proposed bridge B1:** Test whether a baseline spatial immune-access score modifies the *randomized* 24-month PFS gain. The score is neither the model's delivery factor nor an established way to select treatment. A marker associated with outcomes in both arms equally would not qualify.
-- **Decision:** GO for an archive feasibility audit and a blinded measurement study. HOLD biomarker-guided treatment assignment, delayed intensification and cross-cancer extension. NO-GO for a claim of durable control under the baseline model. Nothing reviewed establishes a broadly curative therapy.
+**Unknown.** In immunotherapy-naïve, centrally confirmed microsatellite instability-high or mismatch repair-deficient (MSI-H/dMMR) metastatic colorectal cancer, CheckMate 8HW reports 24-month progression-free survival (PFS) of **71% with nivolumab plus ipilimumab vs 56% with nivolumab alone** across lines [23]. This 15 percentage point (pp) difference between rounded estimates is an overall result, not an estimate of how benefit varies with immune access. Neither the treatment nor the comparison is new.
 
-**What was executed:** targeted PubMed abstract verification via NCBI E-utilities, aggregate safety arithmetic, a deterministic two-compartment simulation, sensitivity sweeps, and a separate numerical check. **Not executed:** patient-level analyses, new laboratory work, treatment of people or animals, or independent biological replication. The null result concerns the requested cure standard, not the absence of beneficial treatments.
+- **A1 · E5 · 80% · reported, not speculative.** Randomized all-lines PFS and overall survival (OS) favor the combination [1,2]. Grade 3–4 treatment-related adverse events (TRAEs) were more frequent in the treated safety population. The calculated excess was **+7.91 pp** (95% CI **+2.21 to +13.58 pp**). Its upper limit fails the proposed safety screen for a marker-guided strategy (§6).
+- **H1 / M3 · E1 · 45% · speculative translation.** Stronger immune pressure may reduce total burden early without controlling escape. In the baseline model, escape growth stays positive at the harm cap **and** even in the separate, unconstrained limit of saturating CTLA-4 input. Switching to maintenance preserves this negative result but eliminates the early burden pass. Finite capacity prevents unbounded growth but need not eliminate escape. Sufficient assumed memory reverses the constant-input result; with the switch, persistent sensitive cells still feed escape (§4). None of this establishes a biological mechanism or predicts clinical relapse.
+- **B1 · E0 · 18% · speculative.** Test a larger *absolute* 24-month gain at high vs low pretreatment spatial access. A marker that predicts good outcomes equally in both arms is prognostic, not predictive of incremental benefit. The direction could be reversed.
 
-### Reading the labels
+**Decision:** GO only for feasibility and, after separate approvals, blinded assay reproducibility. HOLD any selection strategy: linked tissue and randomized outcomes are unconfirmed, the safety screen is not cleared and independent replication is absent. NO-GO on durable control under the baseline model, delayed intensification, treatment omission or cross-cancer extrapolation from this work. **Broad cure claim: NULL RESULT.** No patient-level analysis, new laboratory experiment or clinical intervention was performed.
 
-Each scientific statement inherits its row ID and labels wherever repeated. **A** = bounded empirical anchor; **H/B** = proposed mechanism, extrapolation or prediction; **M** = computed model result. All design choices, thresholds, resource estimates and GO/HOLD/NO-GO calls are proposals, not observations. The source records are listed in §8. The falsifier for a reported historical number is a corrected publication or failed source-data reconstruction; a new trial can refute generalization, not change what was reported.
+[Clinical sources](#8-source-register) · [Simulation tables](sim/results.md) · [X1–X10 access matrix](FEASIBILITY.md) · [Exploratory protocols](APPENDIX.md)
 
-**Evidence:** E0 speculation; E1 in silico; E2 in vitro; E3 animal; E4 human observational; E5 randomized trial; E6 independent replication of the same proposition. Nonrandomized intervention studies are explicitly identified and conservatively capped at E4 here, not called randomized or purely observational. Evidence concerns the named claim, not the entire modality.
+### How to read the evidence
 
-**Confidence** is subjective, not a fitted posterior, treatment success rate or percent of agents agreeing. 0–20% speculative; 21–40% plausible but weak; 41–60% computational/in-vitro only; 61–80% strong but not independently replicated; 81–95% requires independent human replication; 96–100% reserved for replicated cure-level evidence. As a conservative convention, one randomized program without verified independent replication also stays at or below 80%. No E6 or cure-level score is assigned. For simulated numbers, the score concerns the qualitative hypothesis, not uncertainty in floating-point arithmetic.
+Each scientific claim inherits its ID, evidence level, confidence, speculative status and falsifier wherever repeated. A = bounded empirical observation, H/B = hypothesis, M = calculation. Design choices, feasibility gates, ranks and margins are proposals, not measurements. A corrected report or failed source-data reconstruction defeats a reported number; a new trial can challenge generalization, not change what was reported. Unverified leads are excluded from inference and have no assigned evidentiary weight.
+
+**E0** speculation · **E1** in silico · **E2** in vitro · **E3** animal · **E4** human observational · **E5** randomized trial · **E6** independent replication of the same proposition. Nonrandomized interventions are distinguished from observational studies and conservatively capped at E4. E5 describes the underlying trial design, not the reliability of every secondary source or subgroup inference. A repeated analysis of the same trial is not E6.
+
+**Subjective confidence:** 0–20% speculative; 21–40% plausible but weak; 41–60% computational/in-vitro only; 61–80% stronger but without independent replication; 81–95% requires independent human replication; 96–100% reserved for replicated cure-level evidence. One randomized program without verified independent replication is capped at 80%. No E6 claim here. These scores are not probabilities of cure or treatment success, statistical confidence levels, fitted posteriors or reviewer agreement.
 
 ## 2. Bottlenecks and ranked mechanisms
 
-### What each proposal must overcome
+The main threats are immune evasion or suppression despite infiltration, poor delivery despite systemic exposure, heterogeneity across metastases, pre-existing or emerging resistance, and harm despite benefit. These possible explanations (**E0 · 20% · speculative** each) would weaken with preserved recognition and function, adequate measured target-site exposure, concordant regional and metastatic findings, sustained falls in absolute escape burden or follow-up excluding the specified harms, respectively. Require selectivity over normal tissue, plausible bioavailability, controls and practical measurement. Reject “element bingo” and indiscriminate cytotoxicity. Missing safety data never count as evidence of safety.
 
-These are **potential failure modes**, not measured frequencies. Each is a design hypothesis **E0 · 20% · speculative** until tested in the proposed population. The last column describes evidence against that explanation.
+A1 offers an active randomized comparator and a measurable harm trade-off. The remaining questions are secondary. This order prioritizes research decisions, not therapies for patients. The [appendix](APPENDIX.md) contains the full anchor and hypothesis labels, falsifiers, controls and protocol rankings; no hypothesis inherits its anchor’s evidence.
 
-| Bottleneck | What could defeat the therapy | Discriminating observation against the explanation |
-|---|---|---|
-| Immune evasion | Residual tumor is poorly recognized despite apparent target engagement | Recognition markers are preserved in progressing and responding tissue and do not distinguish trajectories |
-| Metastasis | A poorly controlled site drives later progression | Site-specific failure disappears under comparable imaging and follow-up |
-| Acquired or pre-existing resistance | A small less-sensitive compartment grows after early shrinkage | Absolute resistant burden falls durably with adequate measurement sensitivity |
-| Heterogeneity | A single biopsy misses a clinically important population | Independent lesions and regional samples give concordant classifications and outcomes |
-| Delivery / bioavailability | Systemic exposure does not imply intratumoral exposure | Target-site measurements are adequate in apparent failures and similar to responders |
-| Immune suppression | Immune cells are present but functionally constrained | Functional and spatial evidence shows preserved activity at failing sites |
-| Toxicity | Severe, chronic or fatal harm offsets gain | Controlled follow-up excludes the prespecified excess harm and functional loss margins |
-
-**Filter:** reject “element bingo,” indiscriminate killing and ranking by maximal cytotoxicity. Require a defined mechanism, plausible target-site exposure, evidence of tumor versus normal-tissue selectivity, attributable toxicity, a comparator, and practical delivery and measurement. Missing exposure or normal-tissue data are a reason to hold, not a safety finding. No synthesis, molecular design, radioisotope handling or human dosing instructions are part of this proposal.
-
-### Ranked portfolio and evidence table
-
-Rank is the priority for the **next research decision**, not a ranking of therapies for patients. Criteria: direct randomized benchmark, ability to falsify an incremental claim, potential transfer across selected cancers, and a measurable safety constraint. A speculative extension does **not** inherit the evidence level of its clinical anchor. X numbers refer to protocols in §5.
-
-**Why this order?** A1 has an active comparator, mature all-lines survival results and a measurable excess of severe harm. It offers a direct way to ask who benefits from the combination. A2 ranks second because the selection rule still lacks a randomized negative stratum in the confirmatory trial. The separate phase 3 melanoma result strengthens A3 considerably, but the open question there is durability beyond the current follow-up, not whether there was a 24-month recurrence benefit. No ranking compares hazard ratios across unrelated diseases.
-
-| Rank / modality | Bounded anchor: level · confidence · speculative? | Mechanism or new hypothesis: level · confidence · speculative? | What would defeat the extension / current decision |
+| Candidate | Bounded anchor | Question to test | Analysis |
 |---|---|---|---|
-| **1. Combination immunotherapy** | **A1 E5 · 80% · no** — all-line dual vs single blockade benefit and excess severe harm in the specified CRC population [1,2] | **H1 E1 · 45% · yes** — complementary immune activity could buy early suppression without durable escape control; **B1 E0 · 18% · yes** — spatial access modifies incremental PFS [3,4] | Reject B1's useful interaction if its upper confidence bound is below +10 percentage points (pp). **GO X1**, not clinical deployment. |
-| **2. Biomarker-driven residual disease** | **A2 E5 · 79% · no** — adjuvant atezolizumab improved disease-free survival (DFS) and OS vs placebo in eligible ctDNA-positive bladder cancer after cystectomy [5] | **H2 E0 · 20% · yes** — molecular residual disease identifies greater absolute checkpoint benefit, not just higher recurrence risk | No material treatment-by-status interaction in randomized positives **and** negatives. **GO X2**; no cross-disease rule [7]. |
-| **3. Individualized mRNA vaccine** | **A3 E5 · 80% · no** — recurrence-free survival (RFS) signal in resected melanoma, including a separate randomized phase 3 report [8–10] | **H3 E0 · 18% · yes** — a delayed benefit from broader antitumor recognition persists beyond initial follow-up | No sustained RFS gain with all early events counted, or unacceptable added harm. **GO X3**; no OS inference. |
-| **4. PD-1 monotherapy** | **A4 E5 · 79% · no** — KEYNOTE-177, first-line MSI-H/dMMR CRC, pembrolizumab vs chemotherapy PFS HR 0.60 (0.45–0.80) [11]. **A4b E4-capped · 70% · no** — nonrandomized non-CRC KEYNOTE-158 response rate 34.3% among 233 participants [12] | **H4 E0 · 18% · yes** — concordant baseline MSI and MMR results enrich for incremental benefit compared with discordant results | No interaction after blinded assay reconciliation and missingness analysis. **GO X4**; do not treat nonconfirmation as discordance. |
-| **5. HER2-directed antibody–drug conjugate** | **A5 E5 · 79% · no** — DESTINY-Breast04 overall OS HR 0.64 in previously treated HER2-low advanced breast cancer [13]. **A5b E4-capped · 70% · no** — single-arm PanTumor02 responses in HER2-expressing tumors [14] | **H5 E0 · 17% · yes** — more uniform target expression permits benefit outside breast cancer | No comparative gain in the prespecified histology at comparable expression, or unacceptable lung injury. **HOLD X7** pending controls. |
-| **6. Targeted protein degradation** | **A6 E5 · 78% · no** — VERITAC-2 vepdegestrant vs fulvestrant: ESR1-mutant PFS HR 0.58 (0.43–0.78); overall 0.83 (0.69–1.01) [15] | **H6 E0 · 20% · yes** — ER degradation confers larger incremental benefit in ESR1-mutant than wild-type disease | No meaningful mutant-versus-wild-type interaction, or benefit without evidence of target engagement weakens the mechanism. **GO X5**. |
-| **7. Imaging-selected radiopharmaceutical** | **A7 E5 · 78% · no** — VISION, PSMA-positive metastatic castration-resistant prostate cancer: addition to standard care, OS HR 0.62 (0.52–0.74) [16] | **H7 E0 · 16% · yes** — low-uptake lesions limit whole-patient benefit despite favorable average uptake | Lesion heterogeneity is only prognostic or the interaction is reversed. **HOLD X8** pending paired scans and outcomes. |
-| **8. Metabolic targeting** | **A8 E5 · 78% · no** — INDIGO, residual or recurrent IDH-mutant grade 2 glioma after surgery alone: vorasidenib vs placebo PFS HR 0.39 (0.27–0.56); no comparison with upfront chemoradiotherapy [17] | **H8 E0 · 17% · yes** — delaying progression through mutant IDH inhibition also preserves function | No durable functional advantage under randomized assignment, or excess liver toxicity offsets it. **GO X6** for follow-up only. |
-| **9. CAR-T / NK** | **A9 E5 · 77% · no** — second-line lymphoma EFS HR 0.40 (0.31–0.51) in ZUMA-7 vs 1.07 (0.82–1.40) in BELINDA, each against its own control [18,19] | **H9 E0 · 15% · yes** — differences in treatment delivery and event definitions partly explain divergent CAR-T results; **H9b E0 · 10% · yes** — an NK platform might retain activity with less harm | Discordance persists after harmonization; NK needs its own comparative evidence. **GO X9** for CAR-T, **NO-GO** on transfer to NK. |
-| **10. AI-designed binders** | **A10 E2 · 52% · no** — experimental binding demonstrated for selected designed proteins; no oncology outcome inferred [20] | **H10 E0 · 12% · yes** — existing scores may rank selective binding in unseen oncology assay archives | The ranking fails after removing training overlap, accounting for assay failures and controlling for batch effects, or fails to separate normal-tissue binding. **HOLD X10**; no molecule development. |
+| 1. Dual checkpoint blockade | A1 E5 [1,2] | B1: does access modify the absolute gain? H1: does escape persist after early suppression? | X1 |
+| 2. Molecular residual disease | A2 E5 [5] | H2: predictive ctDNA or prognosis alone? | X2 |
+| 3. Individualized mRNA vaccine | A3 E5 [8–10] | H3: sustained gain counting early failures? | X3 |
+| 4. PD-1 monotherapy | A4 E5 [11] | H4: incremental value of concordant MSI/MMR tests? | X4 |
+| 5. HER2 antibody–drug conjugate | A5 E5 [13] | H5: transport beyond breast cancer? | X7 |
+| 6. Targeted degradation | A6 E5 [15] | H6: mutant vs wild-type interaction? | X5 |
+| 7. Imaging-selected radiopharmaceutical | A7 E5 [16] | H7: weakest lesion vs average uptake? | X8 |
+| 8. Metabolic targeting | A8 E5 [17] | H8: preserved function, not just later progression? | X6 |
+| 9. CAR-T / NK | A9 E5 for CAR-T [18,19] | H9: could endpoint definitions explain differences? No transfer to NK. | X9 |
+| 10. Existing binder scores | A10 E2 [20] | H10: blinded rank validity, not oncology efficacy? | X10 |
 
-## 3. Why the lead survives review, and where it fails
+## 3. Clinical evidence and the missing interaction
 
-**A1 — E5 · 80% · not speculative for the reported randomized comparison.** Of the 707 people randomized to the two immunotherapy arms of CheckMate 8HW, 296/354 and 286/353 had central confirmation. In that population, the initial all-lines analysis of PFS by blinded independent review reported a hazard ratio (HR) of **0.62** (95% confidence interval [CI] 0.48–0.81). At 68 months’ median follow-up, the **same trial** reported updated all-lines PFS HR 0.60 and OS HR **0.61** (0.46–0.82). First-line OS vs nivolumab was HR 0.66 (0.44–0.99), P=0.0432, missing the prespecified P=0.006 threshold. These are neither absolute survival gains nor estimates of tumor kill. The initial nivolumab schedules differed between arms. Randomization compared regimens; it did not isolate the CTLA-4 effect at equal PD-1 exposure as the model assumes. [1,2]
+**A1.** CheckMate 8HW was open-label, with PFS by blinded independent central review (BICR). Enrollment used local MSI/MMR testing. Of **707** randomized to the immunotherapy arms across lines, **296/354** on dual treatment and **286/353** on nivolumab were centrally confirmed [1]. The other 125 cannot all be called false positives. The final report's **839** randomized includes all groups and lines [2]; it is not the denominator of any single comparison below.
 
-**Unresolved source check:** PubMed links [1] to a [Lancet correction, PMID 40023649](https://pubmed.ncbi.nlm.nih.gov/40023649/). The notice has no PubMed abstract and the publisher did not return the full text. The figures here reflect the indexed abstracts. The later report repeats the severe-event counts but cannot resolve what was corrected. Check the notice against the corrected article and recalculate affected results before public release.
+### 3.1 Absolute efficacy and safety denominators
 
-**A1 safety:** grade 3–4 treatment-related adverse events occurred in **78/352 (22.16%) vs 50/351 (14.25%)**, not in the centrally confirmed PFS denominators. The calculated unadjusted risk difference is **+7.91 pp** (approximate Newcombe 95% CI **+2.21 to +13.58 pp**). The earlier paper reported two treatment-related deaths vs one. A harm difference and a survival hazard ratio cannot be subtracted. No claim of overall net benefit for a marker-defined subgroup follows.
+**Dual** = nivolumab plus ipilimumab; **mono** = nivolumab alone. Efficacy uses centrally confirmed MSI-H/dMMR. Numbers in the population column are analysis cohort sizes, **not** landmark risk sets. Landmark percentages are reported survival estimates, not crude fractions calculated from those sizes. CIs are 95% unless indicated.
 
-**Reproduce the aggregate calculation** (not a model input): with `p1=78/352`, `p0=50/351`, compute the two-sided 95% Wilson limits `Li, Ui` for each proportion. For `D=p1−p0`, the lower bound is `D−sqrt((p1−L1)^2+(U0−p0)^2)`; the upper is `D+sqrt((U1−p1)^2+(p0−L0)^2)`. This ignores follow-up and competing risks; request time-stamped event data. Of 707 randomized across these arms, 125 were not counted as centrally confirmed. They cannot all be classified as false positives from the abstract.
+| BICR PFS | Population: dual / comparator | Dual | Comparator | Source and median follow-up |
+|---|---|---:|---:|---|
+| 12 months | All lines, 296 / 286 | 76% | Mono 63% | ASCO GI conference table [23], 47.0 months |
+| 24 months | All lines, 296 / 286 | 71% | Mono 56% | Same conference table [23] |
+| 36 months | All lines, 296 / 286 | 68% | Mono 51% | Same conference table [23] |
+| 24 months | First line, 171 / 84 | 72% (64–79%) | Chemotherapy 14% (6–25%) | NEJM primary report [22], 31.5 months; arm sizes [24] |
 
-**A1m — E3 · 68% · not speculative within the experimental systems; E0 for transfer to the proposed CRC interaction.** Distinct T-cell population changes under the two checkpoint interventions were observed in murine models with human melanoma context [3]. A retrospective CRC study used CD3/CD8 spatial distributions to characterize immune phenotypes in a different setting [4] (**A1s E4 · 63% · not speculative for that observation**). Neither proves that a baseline tissue score predicts the incremental effect of adding CTLA-4 blockade. Lack of reproducible differential immune changes would weaken A1m; failed blinded spatial concordance would undermine the assay premise. A prognostic site effect is a serious rival explanation: a retrospective series associated peritoneal disease with ascites with poorer immunotherapy outcomes [21] (**A1p E4 · 65% · not speculative for the association**; test in a separate adjusted cohort).
+The 12/24/36-month series comes from the **conference abstract table**, not a reconstruction from a hazard ratio (HR), an objective response rate or the indexed Lancet abstract. The corresponding Lancet analysis [1] reports a 28 August 2024 cutoff, median follow-up 47.0 months, PFS HR **0.62** (0.48–0.81; P=0.0003), and median PFS not reached vs 39.3 months. The table [23] does not itself specify a calendar cutoff. The separate first-line chemotherapy comparison enrolled 202 vs 101 before central confirmation [24]; its comparator could include targeted therapy [22]. The earlier ASCO GI presentation [24] had 24.3 months of follow-up. ESMO 541P [25] concerns first-line subgroup efficacy and expanded safety; its metadata, not its full table, was available. **[22] is the source for 72% vs 14%.**
 
-**B1 — E0 · 18% · speculative.** Before examining outcomes, define access as the proportion of evaluable tumor regions with intratumoral CD8 signal relative to the invasive margin above a locked technical reference. Derive the reference and a patient-level high/low cut point in a separate, outcome-blinded calibration archive; freeze aggregation across regions and patients. Confirm the continuous-score analysis as a sensitivity check. The proposed direction is larger absolute 24-month PFS benefit at high access. The rival hypothesis is the opposite: a favorable group already does well on monotherapy. Do not relabel either direction as success after unblinding. Do not use post-treatment ctDNA clearance to define baseline strata.
+**Final OS, same trial.** The indexed final report [2] gives median follow-up of 68.0 months (range 37.6–81.4) across groups and lines. The sponsor [26] gives a 28 May 2026 cutoff for the immunotherapy comparison and 62.8 months (37.6–80.2) for centrally confirmed first-line participants. These are not separate arm-specific follow-up estimates. The HRs below are from [2]; the absolute rates have different sources.
+
+| OS comparison | Centrally confirmed cohorts | Five-year OS: dual vs comparator | Final HR (95% CI) and nominal P |
+|---|---|---|---|
+| All lines vs mono | 296 / 286 [1,26] | **74% vs 62%**; sponsor Kaplan–Meier figure [26] | **0.61** (0.46–0.82), P=0.0009 |
+| First line vs mono | 171 / 170 at baseline [28] | **77% vs 66%**; investigator conference interview [27] | **0.66** (0.44–0.99), P=0.0432 |
+| First line vs chemotherapy | 171 / 84 at baseline [24] | **[UNVERIFIED]** supplied 77% (70–83%) vs 46% (34–57%); not used as a result | **0.37** (0.24–0.57), P<0.0001 |
+
+**First-line vs mono:** the point estimate suggests a clinically meaningful effect, but **P=0.0432 did not cross the prespecified P=0.006 boundary** [2]. A nominal CI excluding 1 does not establish definitive OS superiority under that testing plan. Updated PFS HRs were 0.60 vs mono across lines, 0.68 vs mono first line and 0.21 vs chemotherapy first line [2]. Neither HRs nor a shared arm imply equal absolute rates, denominators or follow-up.
+
+The two verified five-year pairs are secondary-source readings of randomized evidence, not independent replications. The earlier exploratory analysis [28] documents first-line central confirmation of 171/202 and 170/201; its follow-up is not the final OS analysis. **[UNVERIFIED]** Exact first-line final OS analysis sets, numbers at risk at five years and the supplied chemotherapy landmarks and intervals require the final tables/curves and analysis plan [2,31]. The indexed abstract does not provide those rates, and the accessible registry record [30] did not supply first-line OS results. Do not infer OS confidence intervals from HR intervals.
+
+**Safety: all lines, all treated, not the 582-person central efficacy set.** The early report [1] and conference table [23] identify the same treated denominators. The final indexed report [2] repeats the severe counts, not every denominator.
+
+| Outcome at earlier analysis | Dual (n=352) | Mono (n=351) | Source |
+|---|---:|---:|---|
+| Any-grade TRAE | 285/352 (81%) | 249/351 (71%) | [1,23] |
+| Grade 3–4 TRAE | **78/352 (22.16%)** | **50/351 (14.25%)** | [1,23]; percentages recalculated |
+| Any-grade TRAE leading to discontinuation | 48/352 (14%) | 21/351 (6%) | [23], reported rounded percentages |
+| Grade 3–4 TRAE leading to discontinuation | 33/352 (9%) | 14/351 (4%) | [23], subset, not additional events |
+| Treatment-related deaths | 2/352 (myocarditis; pneumonitis) | 1/351 (pneumonitis) | [1,23] |
+
+**Calculated severe TRAE difference:** 78/352 − 50/351 = **+7.91 pp** (unadjusted Newcombe 95% CI **+2.21 to +13.58 pp**). For separate Wilson bounds `Li, Ui` on `p1, p0` and `D=p1−p0`, use `D−√[(p1−L1)²+(U0−p0)²]` and `D+√[(U1−p1)²+(p0−L0)²]`. This is a crude treated-population calculation, not adjusted for exposure time, competing risks, or differential follow-up. Never subtract it from a survival HR.
+
+**Final all-lines AE discontinuation, dual vs mono:** [UNVERIFIED — not extracted; available subgroup estimates 17–20% versus 14–32%]. These supplied ranges are unconfirmed leads, not pooled rates. Subgroups can overlap, differ in follow-up or use different definitions. Obtain the final safety table, treated population, arm-specific numerators and denominators, attribution, window and definition of permanent discontinuation of one vs all components. Earlier *treatment-related* discontinuations [23] cannot substitute for final *all-AE* discontinuations.
+
+**Deaths:** [2] reports no **additional** treatment-related deaths since the previous follow-up, not zero cumulative deaths. This is compatible with two vs one already reported [1,23]. Both refer to treated immunotherapy arms across lines; there is no demonstrated population change explaining the statements. **[UNVERIFIED]** Exact final denominator continuity, dates and cumulative case reconciliation require the successive safety tables and adjudication records. Do not silently reset the earlier counts.
+
+### 3.2 Correction and public-release hold
+
+The **Lancet erratum** (PMID 40023649, *Lancet* 2025;405(10480):700) is a *Department of Error* linked to [1], without a PubMed abstract [29]. Publisher-deposited metadata date the erratum to **1 March 2025**. **[UNVERIFIED]** The supplied description says the appendix was corrected as of **27 February 2025**; neither the narrative nor what changed in any main-text figure was available in the indexed records. An erratum date need not be the online correction date. Lancet HRs and counts here are indexed-abstract values pending publisher confirmation. This is a documentation-completeness flag, not an established scientific contradiction or a retraction. **Hold public release** until a reviewer compares the full notice, corrected paper and appendix and recalculates affected results.
+
+### 3.3 Why measure spatial access?
+
+**A1m · E3 · 68% · not speculative within the experimental systems.** Distinct cellular changes under the two checkpoint interventions were observed in murine systems with human melanoma context [3]. A failure to reproduce those differential changes would weaken this premise. **A1s · E4 · 63% · observed:** a retrospective neoadjuvant CRC study characterized immune phenotypes using spatial CD3/CD8 distributions [4]. Poor blinded concordance would undermine transfer of that measurement. **A1p · E4 · 65% · observed:** peritoneal disease with ascites was associated with worse immunotherapy outcomes [21]; test this prognostic alternative in a separate adjusted cohort. None establishes B1. Transfer to the proposed interaction remains **E0 · 18% · speculative**.
 
 ## 4. Executed simulation — E1 only
 
-**M1–M4: E1 · 45% · speculative translation.** All results below are conditional calculations. The 45% score attaches to the qualitative access/escape hypothesis, not to arithmetic accuracy or an individual response. A different independent implementation that fails to reproduce these results refutes the computation; longitudinal data inconsistent with the implied trajectory refute its application.
+**M1–M4 · E1 · 45% · speculative clinical translation.** The score is for whether the qualitative hypothesis merits testing. Failure of independent numerical reproduction challenges the calculation; inconsistent longitudinal data challenge its applicability. **The ODE has no fitted clinical inputs.** Both model registries tag inputs and thresholds as `ASSUMPTION`. Model time is not clinical follow-up.
 
-```bash
-python3 sim/simulate.py
-python3 -I sim/verify.py
+### M1. Dynamics and assumptions
+
+For sensitive burden `S`, escape burden `R`, initial state `(1−f,f)`, normalized PD-1 and CTLA-4 inputs `x,y`, and delivery `d`:
+
+```text
+F(z,h) = z/(h+z)                  K = F(dx,ec_p)[k_p + k_extra F(dy,ec_c)]
+S′ = (g_s − K − μ − q) S         R′ = (g_r − ρK − ηm − q) R + μS
+H  = h_p F(x,hc_p) + h_c F(y,hc_c)
 ```
 
-[Self-contained model](sim/simulate.py) · [Generated tables, equations, input provenance and all boundaries](sim/results.md) · [Captured stdout](sim/stdout.txt) · [Numerical verification](sim/verify.py)
+K is pressure, not capacity. Conversion μ transfers mass; it is not a measured mutation probability. Positive `k_extra` builds in additional suppression, not evidence of biological synergy. H is an instantaneous host index using systemic inputs, not an event probability. Screen the peak over phases. V1 uses constant inputs, `q=ηm=0` and the original analytical two-compartment solution, including equal rates.
 
-All numerical model inputs, regime choices and gates are tagged **ASSUMPTION**. There are **zero PUBLISHED_RANGE inputs**. No clinical number was used to fit the model. No packages, network access or random seed are required. Initial total burden is 1; all times and exposures are unitless.
+**ASSUMPTION — schedule-shape sensitivity analysis, not clinical time calibration.** The *reported trial* [1,2] used nivolumab 240 mg plus ipilimumab 1 mg/kg every three weeks for four doses vs nivolumab 240 mg every two weeks for six doses, followed in both arms by nivolumab 480 mg every four weeks. These are study descriptions, not administration advice. Four three-week or six two-week intervals motivate the **12-model-week** boundary. The model instead sets `x=1` in both arms, `y=1` for dual and `0` for mono until time 12, then `x=0.75, y=0` for both. The 0.75 is an arbitrary shape factor, **not** a measured reduction in dose intensity, drug concentration or receptor occupancy. No pulses, delay, interruptions or finite treatment stop are represented. Randomization compared regimens, not isolated CTLA-4 addition at identical PD-1 exposure.
 
-**M1.** Sensitive burden S grows at `g_s` and loses mass to pressure K and conversion `mu`. Escape burden R receives that flow, grows at `g_r` and feels `rho × K`. K is a saturating PD-1 contribution plus a saturating conditional CTLA-4 increment, both attenuated by delivery. A separate systemic harm index does not fall when tumor delivery falls. Greater killing is built in when the increment is positive. The experiment tests sufficiency and failure, **not whether the drugs really interact**. Conversion is not a measured mutation probability.
+- **Capacity:** `q=g_s(S+R)/C` for finite positive C, otherwise zero. This shared logistic loss is not a hard ceiling. Divide both uncrowded states `U,V` by `1+(g_s/C)∫(U+V)dt` from 0 to the evaluation time. This preserves positivity and escape share, makes total nondecreasing in C at a fixed time and recovers the uncrowded limit as C grows. It need not order rebound folds.
+- **Memory:** `E(t)=∫₀ᵗ d(x+y)du`; enabled `m=1−exp(−E/12)`, otherwise zero. Thus `0≤ηm≤η` for nonnegative delivery and inputs, even as exposure accumulates. `expm1` avoids subtractive cancellation. Equal weighting, no forgetting, and an escape-only loss are unverified assumptions. Under memory, `y` can affect `m` even when `k_extra=0`; that v1 negative control alone no longer removes the entire incremental effect. No gain was tuned to HRs.
 
-| Regime at time 60 | PD-1 only total | Dual total | Absolute R, dual | R share, dual | Harm / ceiling | Strict screen |
+### M2. Early suppression is schedule-dependent
+
+The strict screen requires total ≤0.50, dual/mono ≤0.80, escape share <0.50, rebound <1.20-fold and peak H ≤cap. Rebound is final burden divided by the global minimum after an initial fall and an interior minimum; otherwise the index is 1, which does not imply control. See [Tables A and B](sim/results.md).
+
+| Scenario at model time 60 | Mono | Dual | Absolute dual R | R share | Peak H / cap | Failed gates |
 |---|---:|---:|---:|---:|---:|---|
-| Optimistic | 0.604043 | 0.050679 | 0.000959 | 1.89% | 0.3625 / 0.51 | Pass |
-| Baseline | 1.140206 | 0.192377 | 0.040404 | 21.00% | 0.3625 / 0.40 | Pass |
-| Adverse (“worst” tested regime) | 5.480081 | 3.035518 | 2.131881 | 70.23% | 0.3625 / 0.28 | Fail: burden, dominance and harm |
+| Optimistic, constant | 0.604043 | 0.050679 | 0.000959 | 1.89% | 0.3625 / 0.51 | None |
+| Baseline, constant | 1.140206 | 0.192377 | 0.040404 | 21.00% | 0.3625 / 0.40 | None |
+| Adverse, constant | 5.480081 | 3.035518 | 2.131881 | 70.23% | 0.3625 / 0.28 | Burden, dominance, harm |
+| Baseline, switched only | 1.773380 | 1.218599 | 0.094563 | 7.76% | 0.3625 / 0.40 | Burden, rebound |
 
-**M2. Failure boundaries.** A strict pass requires total ≤0.50, dual/mono ≤0.80, resistant share <0.50, less than 20% rebound from an interior nadir and host index ≤cap. The absolute and relative gates are separate. With all other baseline inputs fixed, numerical crossing estimates are:
+At the switch the dual state is continuous (total 0.696586), but its slope changes from −0.020772 to +0.007832. That is the nadir; rebound reaches 1.749388 at time 60. Instantaneous H falls to 0.1000, not the peak used for screening. Constant baseline escape dominates at 89.26, total reaches its nadir at 108.22, and rebound reaches 1.20 only at 141.87. At 120 the rebound is just 1.026816 despite 79.78% escape share. A lower fraction can coexist with *more* absolute escape.
 
-| Varied axis | Boundary and fail side |
-|---|---|
-| Tumor delivery | Below **0.525085147**: insufficient absolute suppression at time 60 |
-| Conversion `mu` | At **0.002532362**: dominance; above **0.010132317**: burden; at **0.020860808**: rebound |
-| Initial escape fraction | At **0.057599486**: dominance |
-| Harm ceiling | Below **0.362500000**: reference inputs fail the harm gate |
-| Added input on [0,4] | Below **0.293308212**: burden; above **1.415384615**: harm. No passing input found for the adverse regime. These are **not doses**. |
-| Time | Dominance at **89.261839323**; nadir at about **108.2223**; 20% rebound at **141.871369404**. At time 120 the rebound was only **2.68%**, despite 79.78% R share. |
+### M3. What survives the extensions?
 
-Numbers are rounded estimates of model roots, not precise biological thresholds. Bisection brackets were ≤1e−10 wide; a finite scan can miss narrow intervals. At time 180 the baseline total was still 0.207366 but was 1.845286 times the nadir. A response snapshot hides the direction of travel.
+At fixed baseline x and d, the unrestricted saturation bound is `K_inf=0.142916667`, so `b=g_r−ρK ≥ +0.001979167`. With positive initial escape and nonnegative conversion, `R(t) ≥ f exp(0.001979… t)` in the uncrowded, memory-free model. At the actual harm boundary `K_cap=0.116350849` and `b=+0.011277203`. Saturation is **not** attained at that boundary. A feasible constant input giving simultaneous decay requires and, here, is guaranteed by `g_s−K_cap−μ<0` and `ρ>g_r/K_cap`. Baseline needs ρ above **0.446924112**, not the assumed 0.35; the finite-time screen near **0.127213485** asks a different question. The optimistic regime permits decay; in the adverse regime even the sensitive mode grows at the cap.
 
-**M3. Why an early pass cannot establish durability.** With baseline PD-1 input and delivery fixed, even saturating the added term cannot make `K` exceed 0.142916667. The lower bound on `g_r − rho K` is positive (approximately **+0.001979167**). Initial R is positive and conversion adds to R, so R grows without bound **in this constant-rate, unlimited-growth model**, even if the harm constraint is removed. This is a negative result for the model, not a prediction that patients inevitably relapse.
+**The schedule toggle does not change the qualitative M3 result.** For baseline without crowding or memory, switching changes the limiting escape coefficient from +0.013208333 at constant reference input to +0.027798780. Escape is unbounded in both models. This is not a statement about patient outcomes.
 
-**What would reverse that result?** At fixed PD-1 input, the maximum pressure permitted by the harm cap is `K_cap`. Both compartments can tend to zero under a constant input only if `g_s − K_cap − mu < 0` and `rho > g_r / K_cap`. These conditions together are sufficient in this model. At baseline the first condition holds, but the second requires **rho > 0.446924112** (rounded), versus the assumed **0.35**. The escape growth rate at the cap is still +0.011277203. By contrast, the time-60 screen at the reference inputs starts to pass near **0.127213485**. These are different questions: short-term response versus eventual decay. The optimistic regime permits decay. In the adverse regime the sensitive compartment also grows at the cap, so changing escape susceptibility alone cannot rescue it. None of these numbers is a clinical cutoff.
+[Table C](sim/results.md) separates the limiting low-density coefficient `b∞` from actual `R′` and unbounded absolute R over **32** baseline configurations:
 
-**M4. Sensitivity to the decision rule.** Across 243 unweighted combinations of five assumptions per increment, strict passes were 0 with no increment, 66 with half and 56 with the reference increment. Without the resistant-share veto these became 0, 72 and 88. Killing sensitive cells faster can raise the resistant *share* while lowering absolute R. A rule based on share alone can reverse the apparent ranking. Likewise, changing only delivery from 0.38 to 0.95 improves the dual/mono burden ratio from 0.378 to 0.111 but **reduces** the absolute burden difference from 2.325 to 0.584. Neither measure predicts the sign of a clinical PFS interaction. Grid counts are not patient probabilities.
+- Finite C (0.5, 2, 10) breaks the unbounded-growth conclusion even with positive `b∞`. With no memory, at time 180 constant-input total falls from 0.207366 without crowding to 0.073746 at C=2, while escape share stays 98.27%. This is persistence at a different scale, not elimination.
+- With persistent input, limiting memory subtracts η from b. At η=0.005 the unrestricted positive floor is lost, but b at the harm cap is still positive. At 0.015 and 0.04 **both** constant-reference modes decay. Those reversals arise from an assumed term, not observed immune memory.
+- With the switch and η=0.04, `b∞=−0.012201220` but `a∞=+0.010453659`. Without crowding, sensitive burden grows and supplies escape via μ. At time 180, total is 4.011237 without crowding and 0.284265 at C=2, with the same 1.76% escape share. At C=2 the sensitive burden is then **falling** (`S′/S = a∞−0.08×0.284265/2 ≈ −0.000917`), but persists and still supplies escape. A negative intrinsic b alone does not imply clearance.
 
-**Checks performed:** 33 comparisons against a separately coded fourth-order Runge–Kutta integrator including equal and near-equal rates; 40 gate transitions checked at two grid resolutions with probes on both sides; all three harm boundaries independently located numerically and the sign of escape growth checked on both sides of each critical susceptibility; byte-identical generated Markdown and stdout on rerun. An initial test wrongly required ≥20% rebound by time 120. It failed. The test was replaced by nadir and derivative identities, without changing the kinetics, gate or time-120 result. This is numerical verification, not biological replication.
+### M4. Decision-rule sensitivity and reproduction
 
-**Replace assumptions before translation:** request independently annotated serial lesion volumes and tumor composition to separate pre-existing resistance from conversion; paired tumor exposure, systemic exposure, target engagement and treatment-arm data to identify saturating effects; and timed organ-specific toxicity, functional burden and discontinuation data to replace the host index. A survival HR identifies none of these rates. If the parameters remain nonidentifiable, report bounds or abandon mechanistic inference rather than selecting a favorable fit.
+V1 strict passes among 243 unweighted combinations were **0, 66, 56** for zero, half and reference extra activity; removing the share veto gives **0, 72, 88**. These are not probabilities. Changing delivery from 0.38 to 0.95 improves dual/mono from 0.378 to 0.111 yet reduces the absolute burden difference from 2.325 to 0.584. Neither predicts the sign of B1. At time 60 the baseline added-input passing window is approximately 0.293308–1.415385, bounded by burden and harm. No passing adverse setting was found on [0,4]. [Full numerical boundaries](sim/results.md) use finite bracketing and bisection; narrow intervals and tangencies can be missed.
 
-## 5. Ten ranked experiments and protocols
+[Simulator](sim/simulate.py) · [Verifier](sim/verify.py) · [Frozen v1 stdout](sim/v1_stdout.txt) · [Combined capture](sim/stdout.txt). Standard-library Python, tested with 3.14.10, no network. From the repository root, verify the supplied files **before** regenerating anything. The simulator writes `results.md` beside its script even when stdout is redirected, so run a temporary copy for the comparisons:
 
-**Proposed resource estimates**, not quotes or observed timelines. T = tractability, C = affordability, S = speed, I = expected decision impact; higher is better, 1–5. Priority = `T+C+S+2I`; ties favor the more direct randomized comparison or clearer stop decision. Time begins after approvals and access. Low = analysis of existing tables/records; medium = new adjudication or archive linkage; high = multiple custodians, complex imaging or long-term linkage. Rank concerns information value, not drug potency. Only the computational part of X1 has run.
+```bash
+(
+  set -eu
+  python3 sim/verify.py
+  python3 check_report.py
+  d=$(mktemp -d)
+  trap 'rm -rf -- "$d"' EXIT
+  cp sim/simulate.py "$d/"
+  python3 "$d/simulate.py" > "$d/v2_default_stdout.txt"
+  cmp sim/v1_stdout.txt "$d/v2_default_stdout.txt"
+  cmp sim/results.md "$d/results.md"
+  python3 "$d/simulate.py" --report > "$d/v2_stdout.txt"
+  cmp sim/stdout.txt "$d/v2_stdout.txt"
+  cmp sim/results.md "$d/results.md"
+  python3 "$d/simulate.py" --schedule induction_maintenance --capacity 2 --memory True --gain 0.015
+  cmp sim/results.md "$d/results.md"
+)
+```
 
-| Rank | Test (candidate) | T/C/S/I | Score | Cost · analysis time |
-|---|---|---|---:|---|
-| X1 | Test access × dual blockade and durability (1) | 4/4/4/5 | 22 | Medium · 6–10 weeks |
-| X2 | Separate ctDNA prognosis from treatment interaction (2) | 4/4/3/5 | 21 | Medium · 8–12 weeks |
-| X3 | Validate delayed vaccine benefit without survivor bias (3) | 4/4/4/4 | 20 | Medium · 6–10 weeks |
-| X4 | Audit MSI/MMR concordance and misclassification (4) | 4/4/3/4 | 19 | Medium · 8–12 weeks |
-| X5 | Test mutant versus wild-type ER degradation benefit (6) | 3/4/3/4 | 18 | Medium · 8–12 weeks |
-| X6 | Link metabolic targeting to preserved function (8) | 3/3/3/4 | 17 | Medium · 10–16 weeks |
-| X7 | Check HER2 heterogeneity and nonbreast transport (5) | 2/2/2/5 | 16 | High · 4–8 months |
-| X8 | Compare weakest PSMA lesion with average uptake (7) | 2/2/3/4 | 15 | High · 3–6 months |
-| X9 | Harmonize cellular therapy outcomes across trials (9) | 2/2/2/4 | 14 | High · 4–8 months |
-| X10 | Blind audit of AI score validity, not molecule design (10) | 3/4/4/1 | 13 | Low · 4–8 weeks |
+Defaults are `--schedule v1 --capacity None --memory False`. Enabled memory defaults to 0.005. Default and `--report` regenerate the same full Markdown; only `--report` appends B/C to the original stdout. Custom settings print a comparison without replacing the suite. Never regenerate the v1 fixture from v2.
 
-### Protocol rules for all ten
+The verifier pins the original parameters, numerical tables and stdout to local commit `e550ca4`, checks transitions and compares 288 configurations at four horizons with direct fourth-order Runge–Kutta integration. The extension solver splits phases and uses positive quadrature for integrated burden and memory-dependent conversion. Its Python interface rejects steps outside `0 < step ≤ 0.5` model time units; the verifier repeats the calculation at 0.25. The analytical v1 path uses no step. Refinement tests do not prove absence of missed extrema or validity of the equations.
 
-Use authorized, deidentified archives and existing assays only. Access, specimen coverage and comparator availability have **not** been established. First obtain governance approval and a data dictionary; lock population, index time, exposure definition, primary outcome, missingness rules, analysis code and minimum useful effect before outcomes are unblinded. Use the patient as the primary independent unit, not lesions, slides or repeated visits. Preserve randomized assignment and all early events; report censoring, attrition and missingness by arm. Estimate absolute effects at prespecified horizons with uncertainty; use restricted mean survival time (RMST) when hazards change over time. Death is part of survival composites; for isolated nonfatal outcomes treat it as a competing event. Document severity, attribution, denominator and observation window separately.
+## 5. X1 — A randomized test of baseline spatial access
 
-**Exposure–response plans** use recorded variation only. Never infer a clinical dose from a simulation. If there is only one assigned dose per arm, a causal dose–response curve is not identified by randomization. Where records permit, describe exposure, target engagement, benefit and harm separately across the observed range, with uncertainty and no extrapolation. Address survival to exposure, treatment interruptions, disease severity and time-varying confounding. No new administration is proposed. Only X1 is the primary program hypothesis; other tests are exploratory and require separate, multiplicity-controlled confirmation. Unless specified otherwise, use two-sided 95% intervals. A wide interval is inconclusive, not a biological failure.
+### 5.1 Feasibility and measurement first
 
-For X1–X9, define a survival gain as the probability of remaining event-free in the intervention arm minus that in its randomized control, using the stated endpoint and horizon (or the analogous difference in RMST). An interaction compares **two such gains**, not two subgroup P values. Rejecting a useful positive interaction does not establish equivalence or prove that either subgroup lacks benefit.
+**Not publicly executable; requires controlled-access CheckMate 8HW IPD.** The [feasibility matrix](FEASIBILITY.md) identifies the sponsor route, missing variables, study-specific restrictions and observational alternatives. A sharing plan is not access. First obtain a blinded inventory with the full randomized denominator and reasons for missing material. Require consent, governance and a permitted linkage. No request has been submitted.
 
-### Three most tractable subproblems
+**B1 assay proposal.** Use tissue collected before randomization. In a separate outcome-blinded calibration archive, define evaluable regions, a reference for intratumoral CD8 signal relative to the invasive margin, and rules for weak/absent margin signal. The score is the fraction of evaluable regions above that reference. Freeze region selection, aggregation across specimens, sampling-site rules and a patient-level high/low cut point before outcomes. No silent substitution of primary for metastatic tissue, no post-treatment ctDNA or survival-to-assay requirement. Before either read, designate one blinded primary reader per patient by a locked allocation rule. Use that first score for the primary class even on disagreement; a missing or failed primary read is unevaluable, never replaced by the second reader. Use the second blinded score for agreement and a prespecified sensitivity analysis. HOLD if the choice of reader changes the decision. Use reference slides, repeat reads and shuffled region labels to check reproducibility and site/batch drift. The score is **not** model delivery d.
 
-#### X1 — Can a pretreatment marker identify extra benefit rather than favorable prognosis?
+**Proposed assay gates, not validated cutoffs:** ≥80% evaluable per arm, ≤10 pp imbalance between arms and continuous-score absolute-agreement intraclass correlation ≥0.80. A high correlation can hide frequent high/low reversals. Define high as score ≥ the locked cut point. Before unblinding, use an independent reference read to identify patients within ±0.05 of that point on the 0–1 scale. On each side of the cut point in that band, require the two blinded readers to assign the same class in ≥90% of patients, with a two-sided Wilson 95% lower limit ≥80%. Count failed paired reads as disagreements. HOLD for absent or imprecise near-boundary data; failure stops the classifier, not the treatment. Agreement does not establish accuracy or exclude selection bias.
 
-1. **Assay and feasibility.** Inventory pretreatment digital slides with validated CD8 annotations, confirmed MSI/MMR status, treatment arm, disease sites, line, baseline burden, independent progression review, survival and safety follow-up. Record the full denominator, reasons for missing tissue and sampling site. Blind two readers to arm and outcome; lock region rules in external calibration data. Use known reference slides, repeat reads and shuffled region labels as controls. Do not silently substitute primary-tumor slides for metastatic tissue. Proposed feasibility gates: ≥80% evaluable per arm, ≤10 pp arm imbalance, continuous-score intraclass correlation ≥0.80. If unavailable, **stop the classifier project**, not the underlying therapy.
-2. **Primary analysis.** In the centrally confirmed randomized population define `Δs = P(alive and progression-free at 24 months | dual,s) − P(alive and progression-free at 24 months | mono,s)`. Estimate these probabilities from randomization with Kaplan–Meier curves, using blinded review and following participants regardless of treatment discontinuation. Standardize to a common distribution of randomization strata. Estimate `J = Δhigh − Δlow` with a patient-level stratified bootstrap 95% CI. Include both arms in each marker group. A marker main effect alone fails the predictive test. Reproduce the overall comparison before conditioning on tissue. Within each treatment line, compare complete-case and weighted estimates, then vary the unobserved access distribution among people missing tissue by arm and outcome. If plausible departures erase J, HOLD. Repeat for secondary OS and check robustness to metastatic site, ascites, burden and continuous scores without choosing a favorable subgroup.
-3. **Falsification and power.** Proposed useful `J` = +10 pp. Advance to independent validation only if the estimate is ≥10 pp, lower limit >0, and no safety veto. An upper limit <10 pp rejects the useful-effect target; otherwise HOLD if the advance criterion is unmet. With four balanced cells and event-free probabilities of 0.5, a planning approximation gives `SE(J) ≈ 2/√N`. Even all 582 centrally confirmed participants imply a 95% half-width near **16.25 pp**. Detecting 10 pp against zero with 80% power and two-sided 5% alpha would take about **3,140** evaluable participants under those assumptions, before censoring. This is not a powered trial proposal. Treat the initial archive as a feasibility study; do not launch an underpowered confirmatory subgroup test.
-4. **Mechanism, exposure and harm.** Fit the two-compartment model only if the archive supports separate estimates of total burden and absolute residual populations. Freeze the fit on development data. In held-out patients compare late absolute burden and rebound timing against fixed-composition, time-varying-effect and zero-increment alternatives. If a simpler model predicts equally well, do not attribute rebound to conversion. Compare recorded exposure with target engagement, not just shrinkage. Audit all grade 3–4 treatment-related events, immune events, treatment-related deaths, discontinuation, persistent injury and function. Use a second institution for blinded remeasurement; require a nonoverlapping randomized cohort with the same comparison for clinical replication. No omission or delayed-addition strategy follows.
+### 5.2 Estimand and analysis
 
-#### X2 — Does a positive residual-disease assay identify incremental benefit?
+Target the centrally confirmed population across lines. Start with all 707 randomized to immunotherapy [1]. By arm, audit when central testing was requested and completed and why it failed; separate discordance from inadequate or unavailable specimens. Check whether early progression or death prevented confirmation. First reconstruct the trial's prespecified aggregate results, then document any differences from the proposed analysis.
 
-**A2:** Of 761 people enrolled in IMvigor011, 250 eligible participants with detectable circulating tumor DNA (ctDNA) were randomized: 167 to atezolizumab and 83 to placebo. DFS HR was 0.64 (0.47–0.87) and OS HR 0.59 (0.39–0.90). Grade 3–4 adverse events occurred in 28% vs 22% overall and in 7% vs 4% when treatment-related. Persistent negatives were not randomized [5].
+Use assignment, not treatment received. Count BICR progression or death from randomization, including early events and nonstarters. Follow through discontinuation, switching and later therapies without censoring solely for those events. Lock event, scan and censoring rules before unblinding. Do not assume post-discontinuation assessments exist.
 
-**A2b E4 · 70% · not speculative for the exploratory association:** the earlier IMvigor010 trial's 581-person evaluable biomarker analysis reported benefit in positives despite an unsuccessful overall trial [6]. Neither non-significance in negatives nor significance in positives alone proves interaction. **A2c E5 · 76% · not speculative:** DYNAMIC-III in stage III colon cancer did not show an RFS improvement with exploratory escalation in positives; de-escalation in negatives missed noninferiority [7]. Different intervention and cancer, not replication.
+For marker class `s` and baseline randomization stratum `r`, define the **standardized** interaction:
 
-- **Protocol/control:** obtain pretreatment post-cystectomy ctDNA results measured at the same baseline landmark in a randomized archive covering both strata. Separate assay failures from never tested and negative. Do not condition on remaining negative in future surveillance. Compare atezolizumab with its contemporaneous control within each stratum from randomization. Do not pool observation and placebo controls by default.
-- **Readout/exposure:** primary is the difference of 24-month DFS gains, positive minus negative. Secondary: OS, baseline molecular burden, recorded exposure and immune toxicity. Reproduce the positive comparison separately in IMvigor011. Audit missed scans and censoring reasons by arm. Vary post-dropout hazards to determine what assumptions would erase the observed benefit.
-- **Stop/replicate:** without randomization in both strata, the randomized interaction is **not identifiable**. An upper 95% bound <+10 pp rejects the proposed useful interaction. Hold if plausible detection-limit, dropout or missing-specimen assumptions reverse direction. Require a separate randomized both-stratum cohort before any selection claim.
+```text
+P(a,s,r) = P(alive and progression-free at 24 months | assigned arm a, s, r)
+Δs,r     = P(dual,s,r) − P(mono,s,r)
+Δs       = Σᵣ wᵣ Δs,r                  (wᵣ ≥ 0, Σᵣ wᵣ = 1)
+J        = Δhigh − Δlow
+```
 
-#### X3 — Is the apparent vaccine benefit sustained when early events count?
+Freeze `wᵣ` as the pooled centrally confirmed baseline stratum proportions before examining outcomes. Use **the same weights** for both arms, both marker classes and independent validation. Otherwise different case mixes can produce an apparent interaction even when the within-stratum gains are identical across marker classes. Require all four marker–arm cells and adequate landmark risk sets in every positive-weight stratum in both studies. HOLD if unsupported; do not drop strata, renormalize or extrapolate after seeing outcomes.
 
-**A3:** the initial KEYNOTE-942 phase 2b estimate for recurrence or death was HR 0.561 (0.309–1.017). Its five-year descriptive update reported RFS HR 0.510 (0.294–0.887), not independent replication. The updated OS interval includes the null: HR 0.471 (0.165–1.345) [8,9].
+Estimate stratum-specific Kaplan–Meier probabilities, weighting for assay availability and informative censoring under prespecified models. Report observed risk sets, all four standardized probabilities, Δhigh, Δlow and J. For 95% intervals resample patients within assignment and randomization strata, refit the missingness and censoring models and repeat standardization with the fixed target weights. Do not discard unsupported bootstrap samples silently. The patient, not the slide, is the independent unit. Neither a marker main effect nor significance in one subgroup only tests J.
 
-A separate phase 3 study randomized 1,137 people with completely resected high-risk stage IIB–IV cutaneous melanoma to intismeran plus pembrolizumab or placebo plus pembrolizumab [10]. At 24.6 months’ median follow-up, 24-month RFS was **82.2% vs 70.0%** (a calculated +12.2 pp), with HR 0.99 (0.66–1.49) before six months and 0.42 (0.30–0.58) after. The timing does not prove delayed immune activation. Grade ≥3 adverse events occurred in 23.6% vs 20.3%. Eight combination-arm participants died from adverse events, five before receiving intismeran. These are not eight vaccine-attributed deaths. Review the full analysis plan, event adjudication and longer-term OS.
+Compare weighted and evaluable-only analyses. Check arm, line, site, ascites, burden, assay success, tissue timing and observed outcomes. Weighting assumes positivity and conditional independence of selection and censoring given the modeled information. Stress-test central confirmation and tissue selection separately, varying missing marker distributions by arm and outcome. Vary post-dropout event risks. Even without dropout, delayed scans can shift recorded progression past month 24: vary progression timing within the last negative to first positive scan interval across that landmark by arm and marker, retaining known deaths. **HOLD causal interpretation** if plausible selection, missingness, scan timing or censoring changes the decision. Continuous score, OS, line and site checks are secondary; prespecify multiplicity control. A high-access subgroup may already fare better on mono, leaving *less* incremental benefit.
 
-- **Protocol/control:** start at randomization and count recurrence or death before vaccine receipt. Recreate 24-month RFS and estimate RMST through 24 months. Use 0–6 and 6–24 months as supporting descriptions, not a survivor-only efficacy comparison. Audit early events and imaging schedules.
-- **Readout/exposure:** assess 36-month absolute RFS when adequately mature, distant metastasis and severe immune events. Analyze recorded exposure and timing as time-dependent secondary variables. Do not restrict the primary analysis to completed courses. Distinguish all-cause adverse events from investigator-attributed harm.
-- **Stop/replicate:** if follow-up is immature, HOLD. An upper 95% bound below a proposed +5 pp at 36 months rejects the sustained-gain target. A subgroup exception requires a multiplicity-adjusted interaction and adequate subgroup precision, not a nonsignificant subgroup result. Require independent blinded event adjudication and a nonoverlapping cohort with matched stage and control. No inference to another cancer or to cure.
+### 5.3 Falsification, precision and independent validation
 
-### Seven additional falsification protocols
+The proposed useful interaction is **+10 pp**. Advance only to independent validation if `Ĵ ≥ +10 pp`, its lower 95% limit is above zero, measurement and support pass and no safety veto applies. An upper limit below +10 pp rejects the useful target, not the therapy. Otherwise HOLD when advancement criteria are unmet. A lower limit above zero does **not** prove J exceeds +10 pp. Even a +10 pp contrast could mean −5 pp in high and −15 pp in low (hypothetical). A selection strategy also requires a separately prespecified meaningful positive gain in the intended group, acceptable harms and independent randomized replication.
 
-Each row inherits its corresponding H label in §2. All margins are proposed, not validated. Where the required archive does not exist, stop for infeasibility rather than manufacture a comparator.
+For a hypothetical N with four equally sized independent cells, one common stratum, event-free probability 0.5 in each cell as a conservative variance approximation and complete ascertainment, `Var(Ĵ) ≈ Σ pᵢ(1−pᵢ)/nᵢ = 4/N`; `SE ≈ 2/√N`. The two-sided 95% half-width is `1.96 × 2/√N`. This is not the variance formula for the weighted, censored analysis above.
 
-| Test | Protocol, comparator and primary readout | Exposure–response and safety | Stop rule and replication |
-|---|---|---|---|
-| **X4** | Reconcile paired baseline MSI and MMR assays blinded to outcomes in a randomized PD-1 vs chemotherapy archive. Separate true discordance, failed tests and missing material. Compare 24-month PFS gains, concordant minus discordant. | Check recorded PD-1 exposure and immune events by stratum; evaluate harm of misclassification. | Stop if either arm is missing or classifications are unstable. Upper CI <+5 pp rejects the target; claim similarity only if the entire CI is inside a prespecified ±5 pp margin. Repeat with a second laboratory and trial. |
-| **X5** | Compare vepdegestrant vs fulvestrant within baseline ESR1-mutant and wild-type groups, not mutant vs the overlapping overall cohort. Primary: mutant minus wild-type difference in 12-month PFS RMST gains. | Link recorded exposure and paired baseline/on-treatment tumor estrogen receptor levels to PFS; an interaction alone cannot prove mediation. Audit severe events and discontinuation. | Upper CI <+1 month rejects useful enrichment. Hold if censoring assumptions change direction. Repeat with independently called mutations and a second randomized dataset. |
-| **X6** | In an INDIGO-like archive, compare assigned groups for 24-month survival free of sustained functional deterioration on a validated scale. Count death and retain crossover. Compare blinded progression and cognition as secondary outcomes. | Test recorded exposure vs function and liver injury. Separate metabolite association from mediation. | Stop if missing functional data preclude informative bounds or the upper CI is below +5 pp. Repeat in a second controlled cohort with patient-reported outcomes. |
-| **X7** | Lock one nonbreast histology, e.g. endometrial cancer. Use blinded multi-region HER2 scores and randomized antibody–drug conjugate vs active comparator. Primary: 12-month PFS interaction, uniform minus heterogeneous at comparable expression. | Audit exposure, durable response in all randomized participants, duration among responders and lung injury. Breast04 reported drug-related interstitial lung disease or pneumonitis in 12.1%, grade 5 in 0.8% [13]. | No control, inconsistent scoring, or upper interaction CI <+10 pp: do not extend. Repeat in a second cohort of the same histology. |
-| **X8** | Two blinded readers score baseline PSMA images. Compare 18-month randomized OS gains without vs with a low-uptake lesion, adjusting for mean uptake, lesion count and burden. Repeat in high-quality scans only. | Use existing dosimetry and outcome records only. Review marrow, kidney, salivary and functional harm. | HOLD if scan quality reverses the effect or there is no predictive value beyond the mean. Reject target if upper interaction CI <+5 pp. Replicate in a second randomized imaging archive. |
-| **X9** | Reconstruct 12-month event-free survival (EFS) from randomization under original then harmonized definitions in each trial. Include failures before infusion. Compare six-month progression or death under common assessment rules as a check. | Examine delivery delay and exposure as secondary associations. Audit inflammatory syndromes, neurological injury, infections and deaths. Do not rank products across trials. | If event mapping is impossible, HOLD. If the gap between the trials’ absolute gains persists and uncertainty excludes narrowing, reject the endpoint-definition explanation, not a possible delay effect. Repeat on a third trial. NK requires a separate comparator and safety dataset. |
-| **X10** | Freeze an existing scoring system and audit archived measurements in a blinded external test set with no training overlap. Retain assay failures and normal-tissue controls. Compare within-target rank agreement to batch-stratified shuffled labels. | Check consistency across archived concentration strata, nonspecific binding and normal-tissue signals. Bound rank agreement by counting unorderable pairs both ways. Binding is not efficacy or safety. | HOLD if assay limits change the verdict. Stop on leakage, unknown overlap, loss of selectivity or failure to beat the prespecified permutation threshold. Require external-lab replication before accepting the score. No new design or synthesis. |
+Even if a future interaction study enrolled 582 evaluable participants, the planning half-width would be approximately 16.25 percentage points under the stated assumptions. This is an illustrative calculation, not a proposal for a trial of that size.
 
-## 6. Toxicity, feasibility and independent validation gates
+The **observed** 296+286 centrally confirmed participants [1] are not known to have evaluable tissue. Approximately `4(z₀.₉₇₅+z₀.₈₀)²/0.10² ≈ 3,140` evaluable participants would be needed for 80% power against zero at two-sided α=5% under the same approximation, not 80% power to pass the full gate. Unequal marker prevalence or evaluability, missing tissue, weighting and censoring reduce effective information. Discontinuation need not censor follow-up, but subsequent loss can bias estimates. Use actual risk sets and survival-design planning before any confirmatory proposal.
 
-1. **Before access:** ethics and data-use approvals, specimen consent where applicable, predefined data minimization, independent clinical and statistical oversight. Do not place identifiers, patient records or protected images in this repository.
-2. **Before inference:** register estimands, all inclusion/exclusion decisions, assay version and quality controls; document treatment assignment, withheld measurements, follow-up and protocol deviations. Stop if arm-specific missingness, selection or unclear provenance prevents a credible contrast.
-3. **Harm veto:** report absolute serious and fatal events, duration of persistent toxicity, quality of life and discontinuation separately. For X1, a proposed screen requires the *upper* 95% bound on excess grade 3–4 treatment-related harm below +10 pp and no unresolved fatal-event or functional signal before pursuing a marker-driven strategy. The aggregate +13.58 pp upper limit **does not clear that screen**. The screen is not a validated patient threshold, a declaration of clinical unsafety or an instruction to change treatment. Other modalities require independent, prespecified organ-specific margins. A safety board can stop escalation regardless of efficacy.
-4. **Replication ladder:** independent extraction and code reproduction → external assay reproducibility → locked validation in nonoverlapping, appropriately controlled data → independent clinical trial and regulatory review only if justified. A second analysis of the same people, correlated model outputs or another indication does not count as E6. Require adjudicated late relapse, long follow-up off treatment where relevant, competing mortality, patient-reported function and late toxicity before even considering a cure endpoint.
-5. **Publication:** report failed tests, missing data, negative subgroups, changed assumptions, conflicts, protocol amendments and all prespecified outcomes. No advancement from a favorable simulation to treatment use.
+**H1 falsification:** only with separate longitudinal absolute burdens, composition, treatment histories, tissue and systemic exposure, target engagement and immune persistence data, compare a frozen model on held-out patients against fixed-composition, time-varying-effect and zero-increment alternatives. Compare absolute residual burden and rebound timing, not share alone. If simpler explanations perform as well or conversion cannot be separated from pre-existing heterogeneity, abandon that attribution. Neither a clinical HR nor a positive B1 validates H1.
 
-## 7. Risks, limitations and hallucination checks
+**Other analyses:** X2 tests residual-disease prediction and X3 sustained vaccine benefit; their protocols and X4–X10 are in the [appendix](APPENDIX.md). `T+C+S+2I` — **Subjective ordinal heuristic; not a formal value-of-information analysis.** Scores and double weighting of impact are judgment calls, not empirically validated or adjusted for waiting on access.
 
-- This is a targeted evidence review, **not** a systematic review, meta-analysis or claim of novelty. Abstracts were checked directly against NCBI XML records. Full protocols, corrections, individual data, assay access and funding independence require human verification. Where papers use different regimens or inclusion rules, do not combine their hazard ratios.
-- A randomized endpoint does not establish a biological mediator. Tissue availability, prior therapy, site composition, time-dependent confounding, treatment discontinuation and surveillance intensity can all distort an interaction. Nonconfirmation, test failure and true discordance must remain distinct.
-- These equations have no immune memory, stochastic extinction, finite carrying capacity, metastatic compartments, adaptive dosing, delayed immune toxicity or validated mapping to response, PFS or OS. Positive incremental activity is assumed, not learned. Internal consistency cannot validate the structure.
-- **Review coverage:** the original 900 first-pass checks yielded no usable critiques. Their downstream summaries were not counted as corroboration. The structured rerun supplied 793 critiques, 83 focused reviews and 10 cross-topic reviews (886/1,000). The targeted recovery supplied 107 critiques and 7 focused reviews plus 10 separate updates in 125 calls, including one failed attempt followed by a successful retry. Matching role IDs and checking nonempty fields yielded **900 + 90 + 10 = 1,000 filled roles**. This measures returned work, not independent reasoning or evidence. The updates informed the protocols. The melanoma ranking also reflects the later source check [9,10], not an agent vote.
-- Audit before public release: resolve every PMID against the journal and trial registry, confirm the prespecified populations, denominator, grade and time point, recalculate the numbers, and verify no source is counted twice. Reject unsupported percentages, extrapolation across cancer types and claims of a proven cure.
+## 6. Safety veto and replication
+
+For X1, require the **upper limit of the two-sided 95% CI on excess grade 3–4 TRAEs to be strictly below +10 pp** for the aggregate and intended marker population under prespecified comparable windows. The published counts give a calculated aggregate upper limit of +13.58 pp, which **does not clear this proposed screen**. This is not a validated clinical threshold, proof that true excess exceeds 10 pp or a declaration that the regimen is unsafe.
+
+Prespecify a common fixed follow-up window from randomization (including at least the 24-month landmark), regardless of treatment stopping, alongside exposure-based windows. Track delayed deaths and persistent injury beyond that window. Do not infer fixed-window risk from the crude treated counts. HOLD if follow-up or ascertainment is inadequate in either arm or the intended marker population.
+
+A grade 3–4 count excludes fatal grade 5 events, does not identify permanent discontinuations, and can miss persistent functional injury or quality-of-life loss even at lower grades. Report absolute serious, fatal and immune events, attribution, timing, duration, permanent stops and function separately. Reconcile treated vs randomized denominators, differential exposure and follow-up; account for competing death for nonfatal events. Independently adjudicate unresolved fatal, discontinuation and functional signals as separate vetoes. Efficacy cannot override them. Require independent safety oversight and prespecified organ-specific margins for other modalities.
+
+Require independent extraction and code reproduction, blinded remeasurement at a second institution, then locked validation in a nonoverlapping randomized cohort with the same comparison. Only after those steps could a separate prospective proposal undergo clinical, ethical and regulatory review. Any cure assessment would additionally require long off-treatment follow-up, adjudicated relapse, competing mortality, function and late toxicity. No such assessment is established here.
+
+## 7. Limits and outstanding checks
+
+This is a targeted review, not a systematic review or novelty claim. Confirm full protocols, amendments, funding and conflicts, comparator-specific analysis populations, time windows, all unverified items in §3 and the [access matrix](FEASIBILITY.md), and disclose negative results. Do not pool unrelated HRs. The deterministic model lacks spatial lesions, stochastic extinction, delayed immune toxicity, validated pharmacokinetics and any observation model mapping burden to PFS or OS. An internal check cannot establish that its structure is correct.
 
 ## 8. Source register
 
-Primary abstract identifiers below are sufficient to repeat the evidence lookup using NCBI EFetch (`db=pubmed`, `retmode=xml`, comma-separated PMIDs). Study titles are abbreviated. Same-program updates are grouped explicitly.
+References 1–21 retain the original numbering used in the appendix. Retrieve indexed abstracts by PMID with [NCBI EFetch](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39874977,42926106,40023649,39602630&retmode=xml). Conference tables, metadata and secondary sources are distinguished below.
 
 1. [André et al., Lancet 2025 — CheckMate 8HW, dual vs single checkpoint blockade](https://pubmed.ncbi.nlm.nih.gov/39874977/).
 2. [Lonardi et al., Annals of Oncology 2026 — same trial, final OS analyses](https://pubmed.ncbi.nlm.nih.gov/42926106/).
@@ -229,28 +257,19 @@ Primary abstract identifiers below are sufficient to repeat the evidence lookup 
 19. [Bishop et al., NEJM 2022 — BELINDA](https://pubmed.ncbi.nlm.nih.gov/34904798/).
 20. [Pacesa et al., Nature 2025 — experimental evidence for designed binding, not clinical oncology efficacy](https://pubmed.ncbi.nlm.nih.gov/40866699/).
 21. [Fucà et al., JITC 2022 — ascites and checkpoint inhibitor outcomes](https://pubmed.ncbi.nlm.nih.gov/35110358/).
+22. [André et al., NEJM 2024 — CheckMate 8HW first-line chemotherapy comparison, 24-month PFS and CIs](https://pubmed.ncbi.nlm.nih.gov/39602630/).
+23. [André et al., ASCO GI 2025, JCO 43(4 suppl), LBA143](https://doi.org/10.1200/JCO.2025.43.4_suppl.LBA143) — [publisher-deposited abstract table](https://api.crossref.org/works/10.1200/JCO.2025.43.4_suppl.LBA143), BICR landmarks and all-treated safety rows.
+24. [André et al., ASCO GI 2024, JCO 42(3 suppl), LBA768](https://doi.org/10.1200/JCO.2024.42.3_suppl.LBA768) — earlier first-line randomized and confirmed denominators.
+25. [André et al., ESMO 2024, Ann Oncol 35:S451–S452, 541P](https://doi.org/10.1016/j.annonc.2024.08.610) — first-line vs chemotherapy, subgroup efficacy and expanded safety; metadata only.
+26. [BMS, CheckMate 8HW efficacy page](https://www.opdivohcp.com/crc/first-line-crc/efficacy) — [all-lines immunotherapy-naïve OS figure, five-year annotation](https://www.opdivohcp.com/assets/buildeasy/us-commercial/opdivo-hcp-us/en/oq-hcp-overhaul/hcp-crc-group/47707_26XOPDCRC%20Chart%202_KMcurves_v7.png.web.540.960.png). Sponsor secondary source.
+27. [Lonardi, Targeted Oncology, 30 November 2026](https://www.targetedonc.com/view/lonardi-final-checkmate-8hw-survival-msi-h-dmmr-mcrc) — ESMO interview summary, first-line vs nivolumab. Secondary source.
+28. [Elez et al., ASCO 2026, JCO 44(16 suppl), 3532](https://doi.org/10.1200/JCO.2026.44.16_suppl.3532) — exploratory subgroup abstract, first-line central counts, not final OS tables.
+29. [Lancet, Department of Error, PMID 40023649](https://pubmed.ncbi.nlm.nih.gov/40023649/) — [publisher-deposited erratum relation](https://api.crossref.org/works/10.1016/S0140-6736%2825%2900352-6), DOI `10.1016/S0140-6736(25)00352-6`.
+30. [CheckMate 8HW, ClinicalTrials.gov NCT04008030](https://clinicaltrials.gov/study/NCT04008030) — [public registry record](https://clinicaltrials.gov/api/v2/studies/NCT04008030), not participant data.
+31. [Lonardi et al., ESMO 2026, Ann Oncol LBA32](https://doi.org/10.1016/j.annonc.2026.10.023) — same trial, final OS presentation; bibliographic record only.
 
-## 9. GitHub publication gate
+## 9. Human review and release gate
 
-**Private specialist review only.** The owner authorized sharing this draft in a private repository. Public release, a pull request and merging remain on hold. The PR language below is a template only. Any later publication must be labeled **Research Proposal / Candidate Hypothesis**.
-
-**Questions for the reviewer:** Does the Lancet correction change the figures in §3? Can the proposed tissue score distinguish added treatment benefit from prognosis? Are the safety margin, precision assumptions and replication plan in §§5–6 appropriate? Please do not include any patient identifiers in feedback.
-
-- Branch: `cancer-discovery/2026-12-23`
-- Files: `REPORT.md`, `sim/simulate.py`, `sim/results.md`, `sim/stdout.txt`, `sim/verify.py`
-- Commit subject: `Research proposal: stress-test dual checkpoint blockade in MSI-H/dMMR colorectal cancer`
-- Commit trailer: `Co-Authored-By: Claude Code <noreply@anthropic.com>`
-- Draft PR title: **Candidate Cancer Therapy Hypothesis Report — Human Review Required**
-- Draft PR body:
-
-```text
-This is a research proposal, not a proven cure. Independent replication and expert review required.
-
-Includes a ten-candidate review and an uncalibrated E1 simulation. No patient-level or laboratory validation was performed. Review the numerical checks, source records, toxicity veto and interaction study feasibility before considering publication. Keep this PR in draft pending human approval.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-```
-
-**Merge gate:** named human oncology, biostatistics and safety reviewers must approve the science, verify primary sources and reproduction, and clear privacy and publication checks. A repository maintainer must explicitly authorize any future merge. No automatic merge. Approval to publish a proposal is not approval to conduct a study.
+**Local v2 only.** No push, pull request, publication or merge. Earlier permission for a private v1 snapshot does not extend to v2. Resolve the correction and source gaps before public release. Named oncology, biostatistics and safety reviewers must verify sources, interpretation, reproducibility and privacy. Require fresh explicit owner authorization for any sharing and maintainer approval before any merge. Any future release must remain labeled **Research Proposal / Candidate Hypothesis**. Publication approval would not authorize a study.
 
 **Not medical advice. No cure is claimed. Human review required.**
